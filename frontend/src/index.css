@@ -1,0 +1,65 @@
+@import 'tailwindcss';
+
+/* Chrome and category colours come from a palette validated for a #191919 surface. */
+@theme {
+  --font-sans: system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --color-page: #0b0b0b;
+  --color-surface: #191919;
+  --color-raised: #232323;
+  --color-line: #303030;
+  --color-line-strong: #474747;
+  --color-ink: #efefef;
+  --color-muted: #9c9c9c;
+
+  --color-accent: #338ced;
+  --color-accent-strong: #1b64be;
+  --color-accent-track: #0e3d7e;
+  --color-good: #0aac23;
+  --color-warning: #fbb315;
+  --color-critical: #eb6263;
+
+  --color-cat-learning: #338ced;
+  --color-cat-project: #e76624;
+  --color-cat-leisure: #00a888;
+  --color-cat-meals: #d28e05;
+  --color-cat-career: #e24d8b;
+  --color-cat-health: #0aac23;
+  --color-cat-sleep: #9887ef;
+  /* Related categories share a hue; the name is always printed beside it. */
+  --color-cat-rest: #9887ef;
+  --color-cat-social: #d28e05;
+  --color-cat-work: #eb6263;
+  --color-cat-routine: #9c9c9c;
+  --color-cat-other: #6f6f6f;
+}
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  @apply bg-page text-ink font-sans antialiased;
+}
+
+@layer components {
+  .field {
+    @apply w-full rounded-md border border-line bg-page px-2.5 py-1.5 text-sm text-ink
+      placeholder:text-muted/60 focus:border-accent focus:outline-none;
+  }
+  .field[aria-invalid='true'] {
+    @apply border-critical;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-md border border-line bg-raised
+      px-3.5 py-2 text-sm font-medium text-ink transition-colors hover:border-line-strong
+      focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent
+      disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply border-accent-strong bg-accent-strong text-white hover:border-accent;
+  }
+  .btn-small {
+    @apply px-2.5 py-1 text-xs;
+  }
+}
